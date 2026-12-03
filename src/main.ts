@@ -1,3 +1,4 @@
+
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
@@ -11,7 +12,9 @@ async function bootstrap() {
   setupApp(app);
 
   const config = app.get(ConfigService<EnvironmentVariables, true>);
-  await app.listen(config.get('PORT', { infer: true }));
+  const port = config.get('PORT', { infer: true });
+
+  await app.listen(port, '0.0.0.0');
 }
 
 void bootstrap();
